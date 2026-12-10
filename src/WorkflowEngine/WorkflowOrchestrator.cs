@@ -88,7 +88,7 @@ public class WorkflowOrchestrator
     private static void ValidateRequest(WorkflowRequest r)
     {
         if (string.IsNullOrWhiteSpace(r.TenantId)) throw new ArgumentException("tenantId is required.", nameof(r));
-        if (string.IsNullOrWhiteSpace(r.UserId)) throw new ArgumentException("userId is required.", nameof(r));
+        if (string.IsNullOrWhiteSpace(r.RequestedBy)) throw new ArgumentException("requestedBy is required.", nameof(r));
         if (string.IsNullOrWhiteSpace(r.Role)) throw new ArgumentException("role is required.", nameof(r));
         if (string.IsNullOrWhiteSpace(r.RequestedAction)) throw new ArgumentException("requestedAction is required.", nameof(r));
     }

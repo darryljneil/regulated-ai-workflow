@@ -16,6 +16,15 @@ public class AuthorizationTests
         Assert.Equal(ActionStatus.Denied, result.ActionStatus);
     }
 
+    [Theory]
+    [InlineData(" admin ", true)]
+    [InlineData("ADMIN", true)]
+    [InlineData(" viewer ", false)]
+    public void Role_checks_ignore_stray_spaces_and_letter_case(string role, bool expected)
+    {
+        Assert.Equal(expected, Authorization.CanExecuteAction(role));
+    }
+
     [Fact]
     public void Unauthorized_role_is_denied_even_when_an_approval_is_supplied()
     {

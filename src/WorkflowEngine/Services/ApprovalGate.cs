@@ -20,7 +20,7 @@ public class ApprovalGate
             return new Decision(false, true, "High-risk action requires a recorded human approval.");
 
         // Separation of duties: the approver must not be the same person who requested the action.
-        if (string.Equals(approver, request.UserId, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(approver, request.RequestedBy.Trim(), StringComparison.OrdinalIgnoreCase))
             return new Decision(false, true, "Approver must differ from the requester (separation of duties).");
 
         // The approver must hold an approving role; any non-empty name is not enough.

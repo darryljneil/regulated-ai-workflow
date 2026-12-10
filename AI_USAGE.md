@@ -41,6 +41,24 @@ Every post-handoff change is logged, with before/after and how it was verified, 
   (Risk / Mitigation / Production) for the same three threats. Claude Code also added two
   things I didn't ask for: the approver-role requirement, and a bullet that roles are
   caller-supplied. Documentation only, no behavior change.
+- **Renamed `WorkflowRequest.UserId` to `RequestedBy` (my suggestion, made by Claude Code).**
+  While reading `ApprovalGate`, I noticed that `UserId` sounds like a numeric or GUID
+  identifier, which made it easy to overlook that the value is a free-text string that may
+  need trimming before the separation-of-duties comparison. I asked for a clearer name, and
+  Claude Code made the rename across the code and the README example (`RequestedBy` also
+  matches `ApprovedBy`). That step was a rename only, with no behavior change; the follow-up
+  below added the trim. All 20 tests passed at that point.
+- **Trim consistency and the matching audit field (my request, made by Claude Code).** I then
+  asked for three things. First, rename `AuditEvent.UserId` to `RequestedBy` so it matches the
+  request. Second, trim the requester name in the separation-of-duties check, since the
+  approver name was already trimmed and the requester name was not. Third, search every string
+  comparison for trim mismatches. The search found one more mismatch:
+  `Authorization.CanExecuteAction` did not trim the role while `CanApprove` did, so a padded
+  `" approver "` passed one check and failed the other; it now trims. Claude Code also added tests for both
+  fixes (20 to 26 tests). To check the tests are meaningful, Claude Code temporarily removed the
+  two new trims and confirmed exactly the two matching tests failed, then restored them.
+  Comparisons deliberately left strict and untrimmed: tenant ID and vendor ID matching in
+  `InMemoryEvidenceStore`, where exact matching is the safer choice for tenant isolation.
 
 ## What I reviewed and can defend
 

@@ -37,7 +37,7 @@ public static class EnumWire
 /// <summary>Input to the orchestrator. Mirrors runWorkflow({ ... }) from the spec.</summary>
 public record WorkflowRequest(
     string TenantId,
-    string UserId,
+    string RequestedBy,
     string Role,
     string Question,
     string RequestedAction,
@@ -78,7 +78,7 @@ public record AuditEvent(
     string Id,
     DateTimeOffset Timestamp,
     string TenantId,
-    string UserId,
+    string RequestedBy,
     string Role,
     string EventType,
     string RequestedAction,

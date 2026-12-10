@@ -43,6 +43,21 @@ public class ApprovalGateTests
     }
 
     [Theory]
+    [InlineData(" user-1 ", "user-1")]
+    [InlineData("user-1", " user-1 ")]
+    [InlineData("USER-1", "user-1")]
+    public void Separation_of_duties_ignores_stray_spaces_and_letter_case(string requestedBy, string approvedBy)
+    {
+        var (orchestrator, _) = TestHarness.Build();
+        var result = orchestrator.Run(new WorkflowRequest(
+            "tenant-a", requestedBy, "approver",
+            "Can we approve Vendor X to process customer payment data?", "markVendorApproved",
+            ApprovedBy: approvedBy, ApproverRole: "compliance_officer"));
+
+        Assert.Equal(ActionStatus.BlockedPendingApproval, result.ActionStatus);
+    }
+
+    [Theory]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("viewer")]

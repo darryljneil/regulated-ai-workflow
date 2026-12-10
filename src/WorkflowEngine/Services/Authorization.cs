@@ -16,7 +16,7 @@ public static class Authorization
 
     /// <summary>True if the role is permitted to execute a state-changing action at all.</summary>
     public static bool CanExecuteAction(string role) =>
-        !string.IsNullOrWhiteSpace(role) && ActionRoles.Contains(role);
+        !string.IsNullOrWhiteSpace(role) && ActionRoles.Contains(role.Trim());
 
     /// <summary>True if the role is permitted to approve a high-risk action.</summary>
     public static bool CanApprove(string? role) =>

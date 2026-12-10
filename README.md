@@ -42,7 +42,7 @@ Request (constructor args to `WorkflowOrchestrator.Run`):
 ```csharp
 new WorkflowRequest(
     TenantId: "tenant-a",
-    UserId:   "user-1",
+    RequestedBy: "user-1",
     Role:     "approver",
     Question: "Can we approve Vendor X to process customer payment data?",
     RequestedAction: "markVendorApproved");   // no ApprovedBy

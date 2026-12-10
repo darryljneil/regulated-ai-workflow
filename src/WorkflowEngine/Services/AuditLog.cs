@@ -22,7 +22,7 @@ public class AuditLog
             Id: Guid.NewGuid().ToString("n"),
             Timestamp: DateTimeOffset.UtcNow,
             TenantId: request.TenantId,
-            UserId: request.UserId,
+            RequestedBy: request.RequestedBy,
             Role: request.Role,
             EventType: eventType,
             RequestedAction: request.RequestedAction,
